@@ -4,19 +4,19 @@ services:
   jenkins:
     build:
       context: .
-      #This file is created by Viraj Kushwaha
-      # If you want to change the endpoints we fetch certs from:
-      # args:
-      #   CERT_HOSTS: "mirror.bom2.albony.in:443 mirror.del.albony.in:443"
     container_name: jenkins
     ports:
       - "8080:8080"
-      - "50000:50000"   # inbound agents (useful later)
+      - "50000:50000"
     volumes:
-      - jenkins_home:/var/jenkins_home
-      - /home/<username>/.kube/config:/root/.kube/config
-    restart: unless-stopped
+      - docker-compose_jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - net
 
 volumes:
-  jenkins_home:
+  docker-compose_jenkins_home:
+    external: true
 
+networks:
+  net:
